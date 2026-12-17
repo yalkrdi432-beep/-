@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درع السيبر | الأمن السيبراني ببساطة واحترافية</title>
+    <!-- تحميل خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            dark: '#060c1a',
+                            card: '#0d172e',
+                            border: '#1b2c4f',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #060c1a;
+            color: #f1f5f9;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.07) 0%, transparent 40%);
+        }
+        /* تأثير الشبكة التقنية الخفيفة في الخلفية */
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(27, 44, 79, 0.25) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(27, 44, 79, 0.25) 1px, transparent 1px);
+        }
+        /* تحسين شكل شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060c1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1b2c4f;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        /* انتقال سلس لمحتوى البطاقات عند التبديل */
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="cyber-grid antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- ==================== شريط التنقل (Navbar) ==================== -->
+    <header class="sticky top-0 z-50 bg-cyber-dark/85 backdrop-blur-md border-b border-cyber-border/70">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- الشعار -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
+                    </svg>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight bg-gradient-to-l from-cyan-400 to-emerald-400 bg-clip-text text-transparent">
+                    درع السيبر
+                </span>
+            </a>
+
+            <!-- روابط سطح المكتب -->
+            <ul class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+                <li><a href="#home" class="hover:text-cyan-400 transition-colors">الرئيسية</a></li>
+                <li><a href="#concepts" class="hover:text-cyan-400 transition-colors">المفاهيم الأساسية</a></li>
+                <li><a href="#tips" class="hover:text-cyan-400 transition-colors">نصائح الحماية</a></li>
+                <li><a href="#quiz" class="px-4 py-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500 hover:text-slate-950 transition-all">اختبر وعيك</a></li>
+            </ul>
+
+            <!-- زر القائمة للهواتف -->
+            <button id="mobile-menu-btn" aria-label="فتح القائمة" class="md:hidden p-2 rounded-xl border border-cyber-border text-slate-300 hover:text-cyan-400 hover:border-cyan-500/50 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </nav>
+
+        <!-- قائمة الهواتف المنسدلة -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cyber-card border-b border-cyber-border px-4 py-4 space-y-3">
+            <a href="#home" class="block py-2 px-3 rounded-lg hover:bg-slate-800/70 text-slate-200 font-semibold mobile-link">الرئيسية</a>
+            <a href="#concepts" class="block py-2 px-3 rounded-lg hover:bg-slate-800/70 text-slate-200 font-semibold mobile-link">المفاهيم الأساسية</a>
+            <a href="#tips" class="block py-2 px-3 rounded-lg hover:bg-slate-800/70 text-slate-200 font-semibold mobile-link">نصائح الحماية</a>
+            <a href="#quiz" class="block py-2 px-3 rounded-lg bg-cyan-500/15 text-cyan-400 font-bold text-center mobile-link">اختبر وعيك</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== القسم الرئيسي (Hero Section) ==================== -->
+        <section id="home" class="relative overflow-hidden py-20 sm:py-28 lg:py-32 px-4">
+            <div class="max-w-5xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-semibold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    منصة تعليمية تفاعلية للمبتدئين والمختصين
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white mb-6">
+                    الأمن السيبراني
+                    <span class="bg-gradient-to-l from-cyan-400 via-sky-400 to-emerald-400 bg-clip-text text-transparent">
+                        ببساطة واحترافية
+                    </span>
+                </h1>
+
+                <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed mb-10">
+                    سواء كنت مستخدماً عادياً ترغب في حماية بياناتك اليومية بأسلوب مبسط وواضح، أو طالباً ومختصاً تبحث عن العمق التقني والمصطلحات الدقيقة، صُمّم هذا الدليل ليناسب مستواك.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#concepts" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-l from-cyan-500 to-emerald-500 text-slate-950 font-bold text-base shadow-lg shadow-cyan-500/25 hover:opacity-95 hover:-translate-y-0.5 transition-all">
+                        ابدأ التعلم الآن
+                    </a>
+                    <a href="#quiz" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-cyber-card border border-cyber-border text-white font-bold text-base hover:border-cyan-400/60 hover:text-cyan-300 transition-all">
+                        اختبر وعيك السيبراني
+                    </a>
+                </div>
+
+                <!-- إحصائيات سريعة -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-3xl mx-auto mt-16 pt-10 border-t border-cyber-border/60">
+                    <div class="p-4 rounded-2xl bg-cyber-card/50 border border-cyber-border/50">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-cyan-400">6</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">مفاهيم أساسية بمستويين</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cyber-card/50 border border-cyber-border/50">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">8</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">خطوات حماية تفاعلية</div>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1 p-4 rounded-2xl bg-cyber-card/50 border border-cyber-border/50">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-sky-400">4</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">أسئلة تقييم فوري</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== قسم المفاهيم الأساسية ==================== -->
+        <section id="concepts" class="py-20 px-4 bg-slate-950/40 border-y border-cyber-border/50">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-4">المفاهيم الأساسية في الأمن السيبراني</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">
+                        اختر طريقة الشرح التي تناسبك من الزر أدناه لتتغير جميع البطاقات فوراً بين الشرح المبسط والعمق التقني.
+                    </p>
+                </div>
+
+                <!-- زر التبديل بين المستويين (Toggle) -->
+                <div class="flex justify-center mb-12">
+                    <div class="inline-flex p-1.5 rounded-2xl bg-cyber-card border border-cyber-border shadow-inner">
+                        <button id="btn-simple" type="button" class="px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gradient-to-l from-cyan-500 to-emerald-500 text-slate-950 shadow-md">
+                            شرح مبسط (لغير المختصين)
+                        </button>
+                        <button id="btn-tech" type="button" class="px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white">
+                            شرح تقني (للدارسين والمختصين)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- شبكة البطاقات (يتم تعبئتها ديناميكياً عبر JS) -->
+                <div id="concepts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- البطاقات ستظهر هنا -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== قسم نصائح الحماية اليومية ==================== -->
+        <section id="tips" class="py-20 px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-4">نصائح الحماية اليومية</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">
+                        ضع علامة صح أمام كل إجراء تطبّقه حالياً في حياتك الرقمية لقياس نسبة أمانك الشخصي.
+                    </p>
+                </div>
+
+                <!-- شريط التقدم (Progress Bar) -->
+                <div class="p-6 rounded-2xl bg-cyber-card border border-cyber-border mb-8 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="font-bold text-slate-200 text-sm sm:text-base">مؤشر الأمان الرقمي الشخصي</span>
+                        <span id="security-percentage" class="text-xl font-extrabold text-cyan-400">0%</span>
+                    </div>
+                    <div class="w-full h-4 bg-slate-900 rounded-full overflow-hidden border border-cyber-border">
+                        <div id="security-bar" class="h-full w-0 bg-gradient-to-l from-emerald-400 to-cyan-400 rounded-full transition-all duration-500 ease-out"></div>
+                    </div>
+                    <p id="security-status" class="text-xs sm:text-sm text-slate-400 mt-3">
+                        ابدأ بتحديد النصائح التي تطبقها لترى تقييم أمانك الرقمي.
+                    </p>
+                </div>
+
+                <!-- قائمة التحقق التفاعلية -->
+                <div id="checklist-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- عناصر القائمة ستُضاف عبر JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== قسم اختبر وعيك السيبراني ==================== -->
+        <section id="quiz" class="py-20 px-4 bg-slate-950/40 border-t border-cyber-border/50">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-4">اختبر وعيك السيبراني</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">
+                        اختبار سريع من 4 أسئلة لتقييم مدى قدرتك على اكتشاف المخاطر الرقمية الشائعة.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 rounded-3xl bg-cyber-card border border-cyber-border shadow-2xl">
+                    <!-- شريط معلومات السؤال -->
+                    <div id="quiz-header" class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-400 mb-6 pb-4 border-b border-cyber-border/70">
+                        <span id="question-counter">السؤال 1 من 4</span>
+                        <span id="score-counter" class="text-emerald-400">النقاط: 0</span>
+                    </div>
+
+                    <!-- حاوية السؤال والخيارات -->
+                    <div id="quiz-body">
+                        <h3 id="question-text" class="text-lg sm:text-xl font-bold text-white leading-relaxed mb-6"></h3>
+                        <div id="options-container" class="space-y-3"></div>
+                        
+                        <!-- رسالة التفسير الفوري -->
+                        <div id="feedback-box" class="hidden mt-6 p-4 rounded-2xl border text-sm leading-relaxed"></div>
+
+                        <div class="mt-6 flex justify-end">
+                            <button id="next-btn" type="button" class="hidden px-6 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm hover:bg-cyan-400 transition-colors">
+                                السؤال التالي
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- شاشة النتيجة النهائية -->
+                    <div id="quiz-result" class="hidden text-center py-6">
+                        <div id="result-badge" class="w-20 h-20 mx-auto rounded-full flex items-center justify-center text-3xl font-extrabold mb-4 border-4"></div>
+                        <h3 id="result-title" class="text-2xl font-extrabold text-white mb-2"></h3>
+                        <p id="result-message" class="text-slate-300 text-sm sm:text-base max-w-md mx-auto mb-8"></p>
+                        <button id="restart-btn" type="button" class="px-8 py-3 rounded-xl bg-gradient-to-l from-cyan-500 to-emerald-500 text-slate-950 font-bold hover:opacity-95 transition-opacity">
+                            إعادة الاختبار
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== تذييل الصفحة (Footer) ==================== -->
+    <footer class="border-t border-cyber-border/70 bg-cyber-dark py-8 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-cyan-400">درع السيبر</span>
+                <span>— منصة عربية للتوعية والتعليم في الأمن السيبراني.</span>
+            </div>
+            <div>جميع الحقوق محفوظة © 2026</div>
+        </div>
+    </footer>
+
+    <!-- ==================== المنطق التفاعلي (JavaScript) ==================== -->
+    <script>
+        // 1. بيانات المفاهيم الأساسية (شرح مبسط + شرح تقني)
+        const conceptsData = [
+            {
+                title: "التشفير",
+                en: "Encryption",
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>`,
+                color: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
+                simple: "يشبه إرسال رسالة مكتوبة بلغة سرية لا يفهمها إلا صديقك الذي يملك 'المفتاح' لفك رموزها. حتى لو اعترض أحدهم الرسالة في الطريق، فلن يرى سوى حروف غير مفهومة.",
+                tech: "عملية تحويل النص الصريح (Plaintext) إلى نص مشفر (Ciphertext) باستخدام خوارزميات رياضية. ينقسم إلى تشفير متماثل (AES-256) وغير متماثل (RSA, ECC) لضمان السرية (Confidentiality)."
+            },
+            {
+                title: "التصيد الاحتيالي",
+                en: "Phishing",
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
+                color: "text-rose-400 bg-rose-500/10 border-rose-500/20",
+                simple: "خدعة يتنكر فيها المحتال بهيئة جهة موثوقة (مثل مصرفك أو شركة توصيل) عبر رسالة أو إيميل، ليقنعك بالضغط على رابط مزيف وإدخال كلمة مرورك أو بيانات بطاقتك.",
+                tech: "أسلوب هندسة اجتماعية (Social Engineering) يستهدف سرقة بيانات الاعتماد أو زرع البرمجيات الخبيثة، ويشمل التصيد الموجه (Spear Phishing)، تصيد الرسائل النصية (Smishing)، والصوتي (Vishing)."
+            },
+            {
+                title: "جدار الحماية",
+                en: "Firewall",
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+                color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
+                simple: "مثل حارس الأمن الواقف على بوابة المجمع السكني؛ يفحص كل من يحاول الدخول أو الخروج، يسمح للأشخاص المصرح لهم ويمنع أي شخص مشبوه من الوصول إلى جهازك.",
+                tech: "نظام أمني للشبكات يراقب ويفلتر حركة البيانات الواردة والصادرة (Traffic) بناءً على قواعد أمان محددة. يشمل Stateful Inspection وNext-Generation Firewalls (NGFW) التي تدعم فحص الحزم العميق (DPI)."
+            },
+            {
+                title: "المصادقة الثنائية",
+                en: "Two-Factor Auth (2FA)",
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
+                color: "text-sky-400 bg-sky-500/10 border-sky-500/20",
+                simple: "مثل قفل باب منزلك بمفتاح، بالإضافة إلى طلب رمز سري يصل إلى هاتفك قبل الدخول. حتى لو سرق أحدهم كلمة مرورك، فلن يستطيع فتح حسابك بدون هاتفك.",
+                tech: "آلية تحقق تعتمد على عاملين مختلفين: شيء تعرفه (كلمة مرور)، وشيء تملكه (TOTP عبر تطبيق المصادقة أو Hardware Token بنمط FIDO2)، لتقليص خطر اختراق الحسابات (Credential Stuffing)."
+            },
+            {
+                title: "البرمجيات الخبيثة",
+                en: "Malware",
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg>`,
+                color: "text-amber-400 bg-amber-500/10 border-amber-500/20",
+                simple: "برامج ضارة تتسلل إلى هاتفك أو حاسوبك (غالباً عبر ملفات مجهولة)، لتقوم بإتلاف ملفاتك، أو التجسس عليك، أو قفل بياناتك وطلب مال لفتحها.",
+                tech: "مصطلح شامل للبرامج الضارة (Malicious Software) مثل الفيروسات، الديدان (Worms)، أحصنة طروادة (Trojans)، برمجيات الفدية (Ransomware)، وبرامج التجسس (Spyware) التي تستغل ثغرات النظام."
+            },
+            {
+                title: "اختبار الاختراق",
+                en: "Penetration Testing",
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
+                color: "text-purple-400 bg-purple-500/10 border-purple-500/20",
+                simple: "مثل استئجار خبير أقفال موثوق ليجرب فتح باب شركتك ويكتشف نقاط الضعف فيه، حتى تقوم بإصلاحها قبل أن يأتي لص حقيقي.",
+                tech: "محاكاة هجوم سيبراني مصرح به قانونياً لتقييم أمان الأنظمة وفق منهجيات مثل OWASP وPTES. يمر بمراحل الاستطلاع، المسح، الاستغلال، وكتابة التقرير بنمط الصندوق الأسود أو الرمادي أو الأبيض."
+            }
+        ];
+
+        let currentMode = 'simple'; // 'simple' أو 'tech'
+
+        function renderConcepts() {
+            const grid = document.getElementById('concepts-grid');
+            grid.innerHTML = '';
+
+            conceptsData.forEach(item => {
+                const isTech = currentMode === 'tech';
+                const badgeText = isTech ? 'مستوى تقني' : 'شرح مبسط';
+                const badgeColor = isTech 
+                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' 
+                    : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+
+                const card = document.createElement('article');
+                card.className = 'fade-in p-6 rounded-2xl bg-cyber-card border border-cyber-border hover:border-cyan-500/50 transition-all hover:-translate-y-1 flex flex-col';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-xl border flex items-center justify-center ${item.color}">
+                            ${item.icon}
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${badgeColor}">
+                            ${badgeText}
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1">${item.title}</h3>
+                    <span class="text-xs font-mono text-slate-400 mb-4 block" dir="ltr" style="text-align:right;">${item.en}</span>
+                    <p class="text-sm text-slate-300 leading-relaxed flex-grow">
+                        ${isTech ? item.tech : item.simple}
+                    </p>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // أحداث أزرار التبديل
+        const btnSimple = document.getElementById('btn-simple');
+        const btnTech = document.getElementById('btn-tech');
+
+        btnSimple.addEventListener('click', () => {
+            currentMode = 'simple';
+            btnSimple.className = 'px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gradient-to-l from-cyan-500 to-emerald-500 text-slate-950 shadow-md';
+            btnTech.className = 'px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white';
+            renderConcepts();
+        });
+
+        btnTech.addEventListener('click', () => {
+            currentMode = 'tech';
+            btnTech.className = 'px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gradient-to-l from-cyan-500 to-emerald-500 text-slate-950 shadow-md';
+            btnSimple.className = 'px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white';
+            renderConcepts();
+        });
+
+        // 2. قائمة التحقق التفاعلية لنصائح الحماية
+        const tipsData = [
+            "أستخدم كلمات مرور قوية وفريدة لكل حساب (12 حرفاً أو أكثر).",
+            "قمت بتفعيل المصادقة الثنائية (2FA) على بريدي وحساباتي المهمة.",
+            "أقوم بتحديث نظام التشغيل والتطبيقات فور توفر تحديثات أمنية.",
+            "أتحقق دائماً من عنوان المرسل والرابط قبل الضغط عليه.",
+            "أحتفظ بنسخة احتياطية دورية لملفاتي المهمة خارج جهازي.",
+            "أتجنب إدخال بياناتي المصرفية أثناء الاتصال بشبكات Wi-Fi العامة.",
+            "أستخدم تطبيقات رسمية ومن المتاجر الموثوقة فقط.",
+            "أراجع أذونات التطبيقات وأغلق الصلاحيات غير الضرورية."
+        ];
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist-container');
+            container.innerHTML = '';
+
+            tipsData.forEach((tip, index) => {
+                const label = document.createElement('label');
+                label.className = 'flex items-start gap-3 p-4 rounded-2xl bg-cyber-card border border-cyber-border hover:border-emerald-500/50 cursor-pointer transition-colors select-none';
+                label.innerHTML = `
+                    <input type="checkbox" class="tip-checkbox mt-1 w-5 h-5 rounded accent-emerald-500 cursor-pointer shrink-0" data-index="${index}">
+                    <span class="text-sm text-slate-200 leading-relaxed">${tip}</span>
+                `;
+                container.appendChild(label);
+            });
+
+            document.querySelectorAll('.tip-checkbox').forEach(cb => {
+                cb.addEventListener('change', updateSecurityScore);
+            });
+        }
+
+        function updateSecurityScore() {
+            const checkboxes = document.querySelectorAll('.tip-checkbox');
+            const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const percentage = Math.round((checkedCount / tipsData.length) * 100);
+
+            document.getElementById('security-percentage').textContent = `${percentage}%`;
+            document.getElementById('security-bar').style.width = `${percentage}%`;
+
+            const statusEl = document.getElementById('security-status');
+            if (percentage === 0) {
+                statusEl.textContent = "ابدأ بتحديد النصائح التي تطبقها لترى تقييم أمانك الرقمي.";
+                statusEl.className = "text-xs sm:text-sm text-slate-400 mt-3";
+            } else if (percentage < 50) {
+                statusEl.textContent = "مستوى الحماية منخفض: يُنصح بالبدء فوراً بتفعيل المصادقة الثنائية وتقوية كلمات المرور.";
+                statusEl.className = "text-xs sm:text-sm text-rose-400 mt-3 font-semibold";
+            } else if (percentage < 85) {
+                statusEl.textContent = "مستوى الحماية جيد: خطوات ممتازة، استمر في تطبيق بقية النصائح للوصول إلى أمان أعلى.";
+                statusEl.className = "text-xs sm:text-sm text-cyan-400 mt-3 font-semibold";
+            } else {
+                statusEl.textContent = "مستوى الحماية ممتاز: أنت تتمتع بوعي سيبراني عالٍ وعادات رقمية آمنة جداً!";
+                statusEl.className = "text-xs sm:text-sm text-emerald-400 mt-3 font-semibold";
+            }
+        }
+
+        // 3. قسم الاختبار التفاعلي (Quiz)
+        const quizQuestions = [
+            {
+                q: "وصلتك رسالة نصية تخبرك بأن حسابك البنكي سيُغلق اليوم، وتطلب الضغط على رابط لتأكيد بياناتك فوراً. ما هو التصرف الصحيح؟",
+                options: [
+                    "الضغط على الرابط بسرعة وإدخال البيانات قبل إغلاق الحساب",
+                    "تجاهل الرابط والتواصل مباشرة مع البنك عبر رقمه أو تطبيقه الرسمي",
+                    "إعادة إرسال الرسالة للأصدقاء لسؤالهم عن رأيهم",
+                    "الرد على الرسالة بسؤالهم عن اسمك للتأكد"
+                ],
+                answer: 1,
+                explanation: "هذا مثال كلاسيكي على التصيد الاحتيالي (Phishing). الجهات الرسمية لا تطلب بياناتك الحساسة عبر روابط عاجلة في الرسائل النصية."
+            },
+            {
+                q: "أي من كلمات المرور التالية تُعد الأكثر أماناً؟",
+                options: [
+                    "123456789",
+                    "Ahmed1998",
+                    "password2026",
+                    "T!g3r#Sky$92_M"
+                ],
+                answer: 3,
+                explanation: "كلمة المرور القوية يجب أن تكون طويلة وتجمع بين أحرف كبيرة وصغيرة وأرقام ورموز، وألا تحتوي على معلومات شخصية سهلة التخمين."
+            },
+            {
+                q: "ما الفائدة الأساسية من تفعيل المصادقة الثنائية (2FA)؟",
+                options: [
+                    "تسريع سرعة الإنترنت في الهاتف",
+                    "منع الإعلانات داخل المواقع",
+                    "إضافة طبقة حماية إضافية تمنع الدخول لحسابك حتى لو سُرقت كلمة مرورك",
+                    "زيادة مساحة التخزين السحابي"
+                ],
+                answer: 2,
+                explanation: "المصادقة الثنائية تتطلب رمز تحقق إضافياً (مثل رمز يصل لهاتفك أو تطبيق المصادقة)، مما يجعل اختراق الحساب أكثر صعوبة بكثير."
+            },
+            {
+                q: "أثناء وجودك في مقهى عام، أي إجراء يُعد الأكثر أماناً عند استخدام شبكة Wi-Fi المجانية؟",
+                options: [
+                    "إجراء التحويلات البنكية وإدخال كلمات المرور بحرية",
+                    "تجنب التعاملات الحساسة أو استخدام شبكة افتراضية خاصة (VPN)",
+                    "إيقاف تشغيل جدار الحماية (Firewall) لتسريع الاتصال",
+                    "قبول جميع شهادات الأمان غير الموثوقة التي تظهر على الشاشة"
+                ],
+                answer: 1,
+                explanation: "الشبكات العامة غالباً غير مشفرة وقد تتيح هجمات التنصت (Man-in-the-Middle)، لذا يُفضل تجنب العمليات الحساسة عبرها أو استخدام VPN."
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            answered = false;
+            const qData = quizQuestions[currentQ];
+            document.getElementById('question-counter').textContent = `السؤال ${currentQ + 1} من ${quizQuestions.length}`;
+            document.getElementById('score-counter').textContent = `النقاط: ${score}`;
+            document.getElementById('question-text').textContent = qData.q;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'w-full text-right p-4 rounded-2xl bg-slate-900/70 border border-cyber-border text-slate-200 text-sm sm:text-base hover:border-cyan-500/60 hover:bg-slate-800/80 transition-all';
+                btn.textContent = opt;
+                btn.addEventListener('click', () => selectOption(idx, btn));
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+        }
+
+        function selectOption(selectedIndex, selectedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const qData = quizQuestions[currentQ];
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+            const feedbackBox = document.getElementById('feedback-box');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === qData.answer) {
+                    btn.className = 'w-full text-right p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500 text-emerald-200 text-sm sm:text-base font-bold';
+                } else if (idx === selectedIndex && selectedIndex !== qData.answer) {
+                    btn.className = 'w-full text-right p-4 rounded-2xl bg-rose-500/15 border border-rose-500 text-rose-200 text-sm sm:text-base';
+                } else {
+                    btn.className = 'w-full text-right p-4 rounded-2xl bg-slate-900/40 border border-cyber-border/50 text-slate-500 text-sm sm:text-base';
+                }
+            });
+
+            if (selectedIndex === qData.answer) {
+                score++;
+                document.getElementById('score-counter').textContent = `النقاط: ${score}`;
+                feedbackBox.className = 'mt-6 p-4 rounded-2xl border bg-emerald-500/10 border-emerald-500/40 text-emerald-200 text-sm leading-relaxed fade-in';
+                feedbackBox.innerHTML = `<strong>إجابة صحيحة!</strong> ${qData.explanation}`;
+            } else {
+                feedbackBox.className = 'mt-6 p-4 rounded-2xl border bg-rose-500/10 border-rose-500/40 text-rose-200 text-sm leading-relaxed fade-in';
+                feedbackBox.innerHTML = `<strong>إجابة غير صحيحة.</strong> ${qData.explanation}`;
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.textContent = currentQ === quizQuestions.length - 1 ? 'عرض النتيجة النهائية' : 'السؤال التالي';
+            nextBtn.classList.remove('hidden');
+        }
+
+        document.getElementById('next-btn').addEventListener('click', () => {
+            currentQ++;
+            if (currentQ < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        });
+
+        function showResult() {
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('quiz-body').classList.add('hidden');
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.classList.remove('hidden');
+
+            const badge = document.getElementById('result-badge');
+            const title = document.getElementById('result-title');
+            const msg = document.getElementById('result-message');
+
+            badge.textContent = `${score}/${quizQuestions.length}`;
+
+            if (score === quizQuestions.length) {
+                badge.className = 'w-20 h-20 mx-auto rounded-full flex items-center justify-center text-2xl font-extrabold mb-4 border-4 border-emerald-400 text-emerald-400 bg-emerald-500/10';
+                title.textContent = 'ممتاز! وعي سيبراني مثالي';
+                msg.textContent = 'أجبت على جميع الأسئلة بشكل صحيح. لديك أساس قوي جداً في حماية نفسك رقمياً.';
+            } else if (score >= 2) {
+                badge.className = 'w-20 h-20 mx-auto rounded-full flex items-center justify-center text-2xl font-extrabold mb-4 border-4 border-cyan-400 text-cyan-400 bg-cyan-500/10';
+                title.textContent = 'جيد جداً!';
+                msg.textContent = 'لديك معرفة جيدة بأساسيات الأمن السيبراني. راجع المفاهيم والنصائح أعلاه لتصل للعلامة الكاملة.';
+            } else {
+                badge.className = 'w-20 h-20 mx-auto rounded-full flex items-center justify-center text-2xl font-extrabold mb-4 border-4 border-amber-400 text-amber-400 bg-amber-500/10';
+                title.textContent = 'بداية موفقة للتعلم';
+                msg.textContent = 'ننصحك بقراءة قسم المفاهيم الأساسية (الشرح المبسط) وتطبيق قائمة نصائح الحماية ثم إعادة المحاولة.';
+            }
+        }
+
+        document.getElementById('restart-btn').addEventListener('click', () => {
+            currentQ = 0;
+            score = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('quiz-body').classList.remove('hidden');
+            loadQuestion();
+        });
+
+        // 4. قائمة الهواتف (Mobile Menu)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // تهيئة الموقع عند التحميل
+        renderConcepts();
+        renderChecklist();
+        loadQuestion();
+    </script>
+</body>
+</html>
